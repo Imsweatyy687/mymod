@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "basefinder",
+  "version": "${version}",
+  "name": "BaseFinder",
+  "description": "Client-side chunk analysis with a ClickGUI.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.basefinder.BaseFinder"] },
+  "depends": { "fabricloader": ">=0.18.0", "minecraft": "1.21.11", "java": ">=21", "fabric-api": "*" }
+}
