@@ -5,7 +5,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o 'basefinder*.zip'
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -13,8 +12,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.8.2
-      - run: gradle -p basefinder build
+      - run: gradle -p "$(dirname "$(find . -name settings.gradle | head -n 1)")" build
       - uses: actions/upload-artifact@v4
         with:
           name: mod
-          path: basefinder/build/libs/*.jar
+          path: '**/build/libs/*.jar'
